@@ -81,7 +81,7 @@ public class OrderService
 		part.Stock -= qty;
 		for (var i = 0; i < qty; i++)
 			order.UsedPartIds.Add(part.Id);
-		order.Cost += part.Price * qty * 1.50m;
+		order.Cost += part.Price * qty * PricingPolicy.UsedPartMarkup;
 		order.StatusHistory.Add($"{DateTime.Now:g}: part used {part.Name} x{qty}");
 		return true;
 	}

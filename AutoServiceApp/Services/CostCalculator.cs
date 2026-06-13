@@ -10,17 +10,19 @@ public class CostCalculator
 		var partsCost = order.UsedPartIds
 			.Select(id => parts.FirstOrDefault(p => p.Id == id))
 			.Where(p => p != null)
-			.Sum(p => p!.Price * 1.20m);
+			.Sum(p => p!.Price * PricingPolicy.PartsCostMarkup);
 
 		var result = works + partsCost;
 		if (paymentMethod == "card")
-			result += result * 0.05m;
-		if (order.Customer != null && order.Customer.Cars.Count > 2)
-			result -= result * 0.10m;
+			result += result * PricingPolicy.CardSurchargeRate;
+		if (order.Customer != null && order.Customer.Cars.Count > PricingPolicy.LoyaltyCarThreshold)
+			result -= result * PricingPolicy.LoyaltyDiscountRate;
 		if (final && order.Status == "Ready")
-			result += 500;
+			result += PricingPolicy.FinalReadyFee;
 
-		var discount = result > 10000 ? result * 0.15m : 0;
+		var discount = result > PricingPolicy.LargeOrderThreshold
+			? result * PricingPolicy.LargeOrderDiscountRate
+			: 0;
 		return result - discount;
 	}
 }
