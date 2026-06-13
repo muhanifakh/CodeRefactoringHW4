@@ -2,7 +2,7 @@ namespace AutoServiceApp.Services;
 
 public class EmailSender
 {
-    public List<string> Log { get; set; } = new();
+    public List<string> Log { get; } = new();
 
     public void Send(string email, string subject, string body)
     {

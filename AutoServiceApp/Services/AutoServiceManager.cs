@@ -18,11 +18,11 @@ public class AutoServiceManager
     public JsonFileStore<Part> PartStore { get; set; } = new();
     public JsonFileStore<Mechanic> MechanicStore { get; set; } = new();
 
-    public OrderStatusHelper StatusHelper { get; set; } = new();
-    public ReportService ReportService { get; set; } = new();
-    public NotificationService NotificationService { get; set; } = new();
-    public CostCalculator CostCalculator { get; set; } = new();
-    public EntityLinker Linker { get; set; } = new();
+    private OrderStatusHelper StatusHelper { get; } = new();
+    private ReportService ReportService { get; } = new();
+    private NotificationService NotificationService { get; } = new();
+    private CostCalculator CostCalculator { get; } = new();
+    private EntityLinker Linker { get; } = new();
 
     private readonly CustomerService _customers = new();
     private readonly CarService _cars = new();
