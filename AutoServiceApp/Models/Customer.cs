@@ -11,5 +11,6 @@ public class Customer : BaseEntity, IExportable
     public string LastPaymentMethod { get; set; } = "cash";
 
     public string Export() => $"{Name};{Phone};{Email};{Address}";
+    public string FirstCarOwnerPhone() => Cars.Count > 0 ? Cars[0].Owner?.Phone ?? "" : "";
     public override string ToString() => string.IsNullOrWhiteSpace(Phone) ? Name : $"{Name} ({Phone})";
 }

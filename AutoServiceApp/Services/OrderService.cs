@@ -97,9 +97,9 @@ public class OrderService
 		sb.AppendLine("History:");
 		foreach (var h in order.StatusHistory)
 			sb.AppendLine(" - " + h);
-		if (order.Customer?.Cars.Count > 0)
-			sb.AppendLine("First car owner phone: " + order.Customer.Cars[0].Owner?.Phone);
-		return sb.ToString();
+        if (order.Customer?.Cars.Count > 0)
+            sb.AppendLine("First car owner phone: " + order.Customer.FirstCarOwnerPhone());
+        return sb.ToString();
 	}
 
 	public List<RepairOrder> GetForMechanic(Mechanic m, List<RepairOrder> orders)
