@@ -73,10 +73,12 @@ public class OrderService
 
 	public bool UsePart(RepairOrder order, Part part, int qty)
 	{
-		if (part.Stock < qty)
-			return false;
+        if (!part.HasStock(qty))
+            return false;
 
-		part.Stock -= qty;
+        part.Reduce(qty);
+
+        part.Stock -= qty;
 		for (var i = 0; i < qty; i++)
 			order.UsedPartIds.Add(part.Id);
 		order.Cost += part.Price * qty * PricingPolicy.UsedPartMarkup;

@@ -8,4 +8,7 @@ public class Part : BaseEntity
     public int Stock { get; set; }
 
     public override string ToString() => $"{Name} [{Article}], {Price:C}, stock {Stock}";
+
+    public bool HasStock(int qty) => Stock >= qty;
+    public void Reduce(int qty) => Stock -= qty;
 }
