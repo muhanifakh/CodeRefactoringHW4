@@ -18,7 +18,6 @@ public class AutoServiceManager
     public JsonFileStore<Part> PartStore { get; set; } = new();
     public JsonFileStore<Mechanic> MechanicStore { get; set; } = new();
 
-    private OrderStatusHelper StatusHelper { get; } = new();
     private ReportService ReportService { get; } = new();
     private NotificationService NotificationService { get; } = new();
     private CostCalculator CostCalculator { get; } = new();
@@ -36,7 +35,7 @@ public class AutoServiceManager
 
     public AutoServiceManager()
     {
-        _orders = new OrderService(CostCalculator, NotificationService, StatusHelper);
+        _orders = new OrderService(CostCalculator, NotificationService);
     }
 
     public void Load()

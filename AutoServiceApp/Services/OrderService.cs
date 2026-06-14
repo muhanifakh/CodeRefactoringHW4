@@ -8,13 +8,11 @@ public class OrderService
 {
 	private readonly CostCalculator _cost;
 	private readonly NotificationService _notifications;
-	private readonly OrderStatusHelper _statusHelper;
 
 	public OrderService(CostCalculator cost, NotificationService notifications, OrderStatusHelper statusHelper)
 	{
 		_cost = cost;
 		_notifications = notifications;
-		_statusHelper = statusHelper;
 	}
 
 	public RepairOrder Create(List<RepairOrder> orders, Customer? customer, Car? car,
@@ -59,8 +57,8 @@ public class OrderService
 
 	public void ChangeStatus(RepairOrder order, List<Part> parts, string newStatus, string notificationType)
 	{
-		_statusHelper.MarkStatus(order, newStatus);
-		if (newStatus == "Ready")
+        order.MarkStatus(newStatus);
+        if (newStatus == "Ready")
 			order.Cost = _cost.CalculateOrderCost(order, parts, true, order.PaymentMethod);
 		if (order.AssignedMechanic != null && !order.AssignedMechanic.AssignedOrderIds.Contains(order.Id))
 			order.AssignedMechanic.AssignedOrderIds.Add(order.Id);
