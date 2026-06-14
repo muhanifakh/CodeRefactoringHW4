@@ -22,6 +22,14 @@ public class RepairOrder : BaseEntity
     public List<string> UsedPartIds { get; set; } = new();
     public List<string> StatusHistory { get; set; } = new();
 
+    public void MarkStatus(string status)
+    {
+        Status = status;
+        StatusHistory.Add($"{DateTime.Now:g}: status changed to {status}");
+        if (status == "Ready")
+            CompletedAt = DateTime.Now;
+    }
+
     public override string ToString()
     {
         var client = Customer?.Name ?? CustomerId;
